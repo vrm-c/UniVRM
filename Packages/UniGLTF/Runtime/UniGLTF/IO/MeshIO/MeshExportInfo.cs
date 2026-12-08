@@ -38,7 +38,7 @@ namespace UniGLTF
             }
             else if (r is MeshRenderer mr)
             {
-                if (r.TryGetComponent<MeshFilter>(out var filter))
+                if (!r.TryGetComponent<MeshFilter>(out var filter))
                 {
                     return false;
                 }
