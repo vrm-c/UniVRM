@@ -89,7 +89,7 @@ namespace UniVRM10
             //
             // angle limit
             //
-            var fold = EditorGUILayout.Foldout(m_showAnglelimitSettings, $"AngleLimit Settings (1.0-draft)");
+            var fold = EditorGUILayout.Foldout(m_showAnglelimitSettings, $"AngleLimit Settings");
             if (m_showAnglelimitSettings != fold)
             {
                 m_showAnglelimitSettings = fold;
@@ -97,9 +97,6 @@ namespace UniVRM10
             }
             if (m_showAnglelimitSettings)
             {
-                EditorGUILayout.HelpBox("SpringBoneの角度制限はまだdraft仕様です。将来的に仕様が変更される可能性があります。\nThe angle limit feature for SpringBone is still in draft status. The specifications may change in the future.", MessageType.Warning);
-
-
                 if (info.IsLastTail)
                 {
                     EditorGUILayout.HelpBox("末端ノードではAngleLimitは無視されます。", MessageType.Info);
