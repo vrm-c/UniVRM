@@ -23,6 +23,7 @@ namespace UniGLTF.SpringBoneJobs.InputPorts
         public NativeArray<BlittableJointMutable> Joints { get; }
         public NativeArray<BlittableCollider> Colliders { get; }
         public NativeArray<BlittableJointImmutable> Logics { get; }
+        private bool _disposed;
         private NativeArray<float3> _currentTailsBackup;
         private NativeArray<float3> _nextTailsBackup;
         public Transform[] Transforms { get; }
@@ -132,7 +133,8 @@ namespace UniGLTF.SpringBoneJobs.InputPorts
 
         public void BackupCurrentTails(NativeArray<float3> currentTails, NativeArray<float3> nextTails, int offset)
         {
-            if (!Logics.IsCreated || Logics.Length == 0)
+            // The combiner still visits the old layout until it applies pending removals.
+            if (_disposed || !Logics.IsCreated || Logics.Length == 0)
             {
                 return;
             }
@@ -175,12 +177,15 @@ namespace UniGLTF.SpringBoneJobs.InputPorts
 
         public void Dispose()
         {
+            if (_disposed) return;
+
             if (Springs.IsCreated) Springs.Dispose();
             if (Joints.IsCreated) Joints.Dispose();
             if (Colliders.IsCreated) Colliders.Dispose();
             if (Logics.IsCreated) Logics.Dispose();
             if (_currentTailsBackup.IsCreated) _currentTailsBackup.Dispose();
             if (_nextTailsBackup.IsCreated) _nextTailsBackup.Dispose();
+            _disposed = true;
         }
     }
 }
